@@ -9070,7 +9070,6 @@
       "axes": [
         {
           "name": "atlas_invMass_Run2HM_2",
-          "value": 106.438,
           "min": 105.0,
           "max": 160.0
         }
@@ -9377,7 +9376,6 @@
       "axes": [
         {
           "name": "atlas_invMass_Run2HM_3",
-          "value": 134.852,
           "min": 105.0,
           "max": 160.0
         }
@@ -10066,7 +10064,6 @@
       "axes": [
         {
           "name": "atlas_invMass_Run3HM_2",
-          "value": 121.815,
           "min": 105.0,
           "max": 160.0
         }
