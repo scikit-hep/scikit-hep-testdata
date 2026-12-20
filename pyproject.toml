@@ -1,9 +1,6 @@
 [build-system]
-requires = [
-    "setuptools>=42",
-    "setuptools_scm[toml]>3.4"
-]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
 
 [project]
 name = "scikit-hep-testdata"
@@ -54,11 +51,29 @@ skhep-testdata = "skhep_testdata.__main__:main"
 [project.urls]
 Homepage = "https://github.com/scikit-hep/scikit-hep-testdata"
 
-[tool.setuptools_scm]
-write_to = "src/skhep_testdata/version.py"
+[tool.hatch.version]
+source = "vcs"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.hatch.build.hooks.vcs]
+version-file = "src/skhep_testdata/version.py"
+
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build]
+exclude = [
+    "/src/skhep_testdata/data/*.root",
+    "/src/skhep_testdata/data/*.lhe",
+    "/src/skhep_testdata/data/*.gz",
+    "/src/skhep_testdata/data/*.json",
+    "/src/skhep_testdata/data/*.hdf5",
+]
+artifacts = ["/src/skhep_testdata/data/file_list.txt"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skhep_testdata"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/skhep_testdata", "tests", "CITATION.cff", "hatch_build.py"]
 
 
 [tool.ruff]
