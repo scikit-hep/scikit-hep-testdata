@@ -26,7 +26,7 @@ def main() -> None:
         "--dir",
         type=str,
         default=None,
-        help="Path to store in (DEFAULT: ~/.local/skhepdata)",
+        help="Directory for downloads (default: the platform-specific user cache)",
     )
     parser.add_argument("file_path", help="Path to expand", nargs="*")
     args = parser.parse_args()

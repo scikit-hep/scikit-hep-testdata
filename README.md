@@ -40,8 +40,8 @@ filename = data_path("unknown_file.root", raise_missing=False)
 ```
 
 The files are not stored on PyPI, so if installed from SDist/wheel, the "local"
-files will not be present, but will be downloaded from GitHub and cached in the
-`~/.local/skhepdata` directory. If you make an editable install from the Git repo,
+files will not be present, but will be downloaded from GitHub on demand.
+If you make an editable install from the Git repo,
 or if you set `SKHEP_DATA=1` when building/installing from the Git repo, you will
 have the data files locally.
 
@@ -55,8 +55,12 @@ package and instead live on a remote server; we call these "remote files".  To
 obtain these use the same `data_path` method as above, however this will
 trigger the code to download and configure the remote file.  This might be slow
 the first time round but will subsequently be as fast as for a local file.
-WARNING: the local file caching system has not yet been applied to remote
-files.
+
+Both kinds of downloads use the platform-specific user cache directory for
+`skhepdata` (for example, `~/.cache/skhepdata` on Linux and
+`~/Library/Caches/skhepdata` on macOS). To reuse an existing cache in
+`~/.local/skhepdata`, pass its expanded path as `cache_dir` in Python or
+use `--dir ~/.local/skhepdata` on the command line.
 
 ### Command-line invocation
 You can also interact with this package from the command-line:

@@ -147,12 +147,12 @@ def test_remote_file_not_a_tar(tmp_path, fake_get):
 
 
 @pytest.mark.usefixtures("test_remote_configs")
-def test_remote_file_default_cache_dir(isolated_home, fake_get):
+def test_remote_file_default_cache_dir(isolated_cache, fake_get):
     fake_get.content = b"root file contents"
 
     path = skhtd.remote_files.remote_file(good_file_3)
 
-    expected = isolated_home / ".local" / "skhepdata" / "dataset_3" / "file_3.root"
+    expected = isolated_cache / "dataset_3" / "file_3.root"
     assert path == str(expected)
     assert expected.read_bytes() == b"root file contents"
 

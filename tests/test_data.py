@@ -5,11 +5,10 @@ import pytest
 import skhep_testdata as skhtd
 
 
-def test_cache_path_default(isolated_home):
-    expected = isolated_home / ".local" / "skhepdata"
-    assert not expected.exists()
-    assert skhtd.data.cache_path() == expected
-    assert expected.is_dir()
+def test_cache_path_default(isolated_cache):
+    assert not isolated_cache.exists()
+    assert skhtd.data.cache_path() == isolated_cache
+    assert isolated_cache.is_dir()
 
 
 def test_cache_path_explicit(tmp_path):
