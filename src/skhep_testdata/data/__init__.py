@@ -5,10 +5,12 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO
 
+import platformdirs
+
 
 def cache_path(cache_dir: Path | str | None = None) -> Path:
     if cache_dir is None:
-        skhepdir = Path.home() / ".local" / "skhepdata"
+        skhepdir = platformdirs.user_cache_path("skhepdata", appauthor=False)
     else:
         skhepdir = Path(cache_dir)
 

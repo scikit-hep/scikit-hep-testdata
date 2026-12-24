@@ -72,7 +72,7 @@ def test_data_path_missing():
         skhtd.data_path("doesnt-exist.root")
 
 
-def test_data_path_download(monkeypatch, isolated_home, dummy_known_file):
+def test_data_path_download(monkeypatch, isolated_cache, dummy_known_file):
     calls = []
 
     def fake_get(url, timeout):
@@ -83,7 +83,7 @@ def test_data_path_download(monkeypatch, isolated_home, dummy_known_file):
 
     path = skhtd.data_path(dummy_known_file)
 
-    expected = isolated_home / ".local" / "skhepdata" / dummy_known_file
+    expected = isolated_cache / dummy_known_file
     assert path == str(expected)
     assert expected.read_bytes() == b"downloaded"
     assert calls == [(skhtd.local_files.baseurl + dummy_known_file, 30)]

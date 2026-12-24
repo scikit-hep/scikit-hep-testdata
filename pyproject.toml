@@ -37,6 +37,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
+    "platformdirs>=3",
     "pyyaml",
     "requests",
 ]

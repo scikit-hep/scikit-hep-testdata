@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import platformdirs
 import pytest
 
 import skhep_testdata as skhtd
@@ -10,11 +11,16 @@ TEST_REMOTE_CONFIG = str(Path(__file__).parent / "test_remote_datasets.yml")
 
 
 @pytest.fixture(autouse=True)
-def isolated_home(monkeypatch, tmp_path_factory):
-    """Keep the default cache dir (~/.local/skhepdata) out of the real home."""
-    home = tmp_path_factory.mktemp("home")
-    monkeypatch.setattr(Path, "home", lambda: home)
-    return home
+def isolated_cache(monkeypatch, tmp_path_factory):
+    """Keep the platform-specific cache out of the real user directory."""
+    root = tmp_path_factory.mktemp("cache")
+
+    def user_cache_path(appname, *, appauthor):
+        assert appauthor is False
+        return root / appname
+
+    monkeypatch.setattr(platformdirs, "user_cache_path", user_cache_path)
+    return root / "skhepdata"
 
 
 @pytest.fixture(autouse=True)

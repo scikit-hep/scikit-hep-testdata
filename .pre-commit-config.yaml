@@ -32,6 +32,7 @@ repos:
     files: src
     args: [--show-error-codes]
     additional_dependencies:
+    - platformdirs>=3
     - types-PyYAML
     - types-requests
 
